@@ -1,0 +1,22 @@
+[project]
+name = "auto-doc-ai"
+version = "0.1.0"
+description = "GUI app that copies source code projects and auto-annotates files with LLM comments"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "flet>=0.27.6",
+  "langchain>=0.2.16",
+  "langchain-ollama>=0.2.0",
+  "tenacity>=8.5.0",
+]
+
+[project.scripts]
+auto-doc-ai = "auto_doc_ai.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/auto_doc_ai"]
